@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Income & Expense Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ── HEADER ── -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">₹</span>
+          <span class="logo-text">Income & Expense Tracker</span>
+        </div>
+        <p class="header-sub">Personal budget, simplified.</p>
+      </div>
+    </header>
+
+    <main class="app-main">
+
+      <!-- ── SUMMARY CARDS ── -->
+      <section class="summary-grid" aria-label="Financial summary">
+
+        <!-- Net Balance -->
+        <div class="summary-card card--balance">
+          <p class="card-label">Net Balance</p>
+          <p class="card-amount" id="net-balance">₹0.00</p>
+          <span class="card-badge" id="balance-badge">–</span>
+        </div>
+
+        <!-- Total Income -->
+        <div class="summary-card card--income">
+          <div class="card-icon">↑</div>
+          <p class="card-label">Total Income</p>
+          <p class="card-amount" id="total-income">₹0.00</p>
+        </div>
+
+        <!-- Total Expense -->
+        <div class="summary-card card--expense">
+          <div class="card-icon">↓</div>
+          <p class="card-label">Total Expenses</p>
+          <p class="card-amount" id="total-expense">₹0.00</p>
+        </div>
+
+      </section>
+
+      <!-- ── FORM ── -->
+      <section class="form-section" aria-label="Add or edit entry">
+        <h2 class="section-title" id="form-heading">Add Entry</h2>
+
+        <form id="entry-form" novalidate>
+
+          <!-- Type toggle -->
+          <div class="form-row type-toggle">
+            <label class="toggle-option">
+              <input type="radio" name="type" value="income" checked />
+              <span class="toggle-pill">Income</span>
+            </label>
+            <label class="toggle-option">
+              <input type="radio" name="type" value="expense" />
+              <span class="toggle-pill">Expense</span>
+            </label>
+          </div>
+
+          <!-- Description + Amount -->
+          <div class="form-row form-fields">
+            <div class="field-group">
+              <label class="field-label" for="description">Description</label>
+              <input
+                type="text"
+                id="description"
+                class="field-input"
+                placeholder="e.g. Freelance payment"
+                maxlength="60"
+                autocomplete="off"
+              />
+              <span class="field-error" id="desc-error"></span>
+            </div>
+
+            <div class="field-group field-group--amount">
+              <label class="field-label" for="amount">Amount (₹)</label>
+              <input
+                type="number"
+                id="amount"
+                class="field-input"
+                placeholder="0.00"
+                min="0.01"
+                step="0.01"
+              />
+              <span class="field-error" id="amt-error"></span>
+            </div>
+          </div>
+
+          <!-- Date -->
+          <div class="form-row">
+            <div class="field-group field-group--date">
+              <label class="field-label" for="entry-date">Date</label>
+              <input type="date" id="entry-date" class="field-input" />
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-row form-actions">
+            <button type="submit" class="btn btn--primary" id="submit-btn">Add Entry</button>
+            <button type="button" class="btn btn--ghost" id="reset-btn">Reset</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- ── ENTRIES ── -->
+      <section class="entries-section" aria-label="Transaction list">
+
+        <!-- Filter + count -->
+        <div class="entries-header">
+          <h2 class="section-title">Transactions</h2>
+
+          <!-- Filter radio buttons -->
+          <fieldset class="filter-group" aria-label="Filter transactions">
+            <legend class="sr-only">Filter by type</legend>
+            <label class="filter-option">
+              <input type="radio" name="filter" value="all" checked />
+              <span>All</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter" value="income" />
+              <span>Income</span>
+            </label>
+            <label class="filter-option">
+              <input type="radio" name="filter" value="expense" />
+              <span>Expense</span>
+            </label>
+          </fieldset>
+
+          <span class="entry-count" id="entry-count">0 entries</span>
+        </div>
+
+        <!-- List -->
+        <ul class="entry-list" id="entry-list" aria-live="polite">
+          <!-- populated by JS -->
+        </ul>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">📊</div>
+          <p class="empty-title">No transactions yet</p>
+          <p class="empty-sub">Add your first income or expense above to get started.</p>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Data is saved locally in your browser. &copy; 2026 FinTrack.</p>
+    </footer>
+
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
